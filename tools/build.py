@@ -157,6 +157,7 @@ def social(name: str, title: str, subtitle: str, chips: list[str]) -> None:
 
 def build_social() -> None:
     social("social-org", "BLACKFERN STUDIOS", "High-fidelity games for Roblox", ["ROBLOX", "LUAU", "BLENDER", "PBR"])
+    social("social-retake", "RETAKE", "Tactical first-person shooter for Roblox", ["ROBLOX", "LUAU", "ROJO", "PBR"])
     social(
         "social-spielwiese",
         "SPIELWIESE",

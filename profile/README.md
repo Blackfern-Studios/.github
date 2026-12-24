@@ -7,6 +7,8 @@
 We care about the details that make a game feel solid: physically based materials, first-person weapons that hold up
 close to the camera, believable lighting and clean, tested code.
 
+**Discord:** [discord.gg/blackfern](https://discord.gg/blackfern), with news, codes and support for our games.
+
 ### How we build
 - **Art:** hard-surface modelling in Blender with baked PBR textures (Color, Normal, Roughness, Metalness).
 - **Code:** Luau, synced with Rojo, linted with Selene and formatted with StyLua.

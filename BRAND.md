@@ -16,6 +16,9 @@ Black stands for the dark, grounded, realistic look of our games. Fern green is 
 | `assets/avatar.png` | GitHub / Discord / Roblox group avatar (1024 x 1024) |
 | `assets/banner.png` | Profile and README header (1500 x 500) |
 | `assets/social-*.png` | GitHub social previews (1280 x 640) |
+| `assets/discord/banners/*.jpg` | Discord message headers, game cards and update headers |
+| `assets/discord/emojis/`, `roles/`, `stickers/` | Discord emojis (128 px), role icons, stickers |
+| `assets/discord/server/*.jpg` | Server banner, invite background, bot avatar and bot banner |
 
 **Rules**
 - Clear space around the logo: at least the width of one fern blade (≈ 15 % of the mark height).
@@ -40,6 +43,13 @@ Black stands for the dark, grounded, realistic look of our games. Fern green is 
 - Labels and taglines: SemiBold, uppercase, wide tracking (+20 % or more).
 - Body text: Medium or the regular Barlow family.
 
+## Icons and pictures
+- **Icons** (`tools/icons.py`) speak the language of the mark: flat blades, cut corners, holes instead of outlines.
+  Fern is the default colour, Brass marks one detail at most.
+- **Pictures of our games** keep their own colours only where the post is about that game. In studio headers they are
+  toned in Moss, so a pink pond and a grey harbour can sit next to each other.
+- **The slanted edge** (one Fern blade, two Moss ones) separates picture and text. Always the same angle.
+
 ## Voice
 Short, factual, confident. We show work instead of hype. English for public material; German is fine internally.
 No brand names of real weapon manufacturers anywhere: models get neutral names (e.g. "SMG9", "M4-style carbine").
@@ -50,4 +60,6 @@ All graphics are generated from code, so they stay consistent:
 pip install fonttools pillow
 python tools/build.py      # writes assets/*.svg and assets/*.png
 ```
+Discord graphics alone: `python tools/discord_art.py`. Their source pictures are in `art/`.
+
 The geometry of the mark is in `tools/brandkit.py` (`fern_mark`). Change it there, never by editing the exported files.

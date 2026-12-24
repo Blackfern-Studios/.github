@@ -281,7 +281,7 @@ def write_svg(g: Graphic, path: str) -> None:
         fh.write("\n".join(parts))
 
 
-def render_png(g: Graphic, path: str, ss: int = 4) -> None:
+def rasterize(g: Graphic, ss: int = 4) -> Image.Image:
     W, H = g.width * ss, g.height * ss
     base = Image.new("RGBA", (W, H), (*_hex(g.background), 255) if g.background else (0, 0, 0, 0))
     if g.glow:
@@ -312,8 +312,11 @@ def render_png(g: Graphic, path: str, ss: int = 4) -> None:
         col = Image.new("RGBA", (W, H), (*_hex(lay.color), 0))
         col.putalpha(alpha)
         base = Image.alpha_composite(base, col)
-    out = base.resize((g.width, g.height), Image.LANCZOS)
-    out.save(path, optimize=True)
+    return base.resize((g.width, g.height), Image.LANCZOS)
+
+
+def render_png(g: Graphic, path: str, ss: int = 4) -> None:
+    rasterize(g, ss).save(path, optimize=True)
 
 
 def export(g: Graphic, out_dir: str, name: str, svg: bool = True) -> None:

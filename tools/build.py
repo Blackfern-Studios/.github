@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 
 import brandkit as bk
+import discord_art
 from brandkit import BLACK, BONE, BRASS, FERN, GRAPHITE, MOSS, STONE, Graphic
 
 OUT = os.path.join(bk.ROOT, "assets")
@@ -178,4 +179,5 @@ if __name__ == "__main__":
     build_avatar()
     build_banner()
     build_social()
+    discord_art.build()
     print("built:", sorted(os.listdir(OUT)))

@@ -151,17 +151,18 @@ def header(name: str, title: str, label: str, icon: str, art: str, cx: float = 0
     save(base, "banners", name)
 
 
-# the three games as (picture, centre x, centre y, zoom)
-TRIO = [("sakura-hero", 0.755, 0.42, 1.0), ("gold-pool", 0.715, 0.5, 1.0), ("retake-harbour", 0.47, 0.5, 1.0)]
+# our games as (picture, centre x, centre y, zoom)
+PANELS = [("sakura-hero", 0.755, 0.42, 1.0), ("gold-pool", 0.715, 0.5, 1.0), ("hamster-hero", 0.728, 0.5, 1.0),
+          ("retake-harbour", 0.47, 0.5, 1.0)]
 
 
 def panels(base: Image.Image, x0: float, pw: float, slant: float, gap: float, last_extra: float = 0.0,
            tone: list[tuple[int, str]] | None = None) -> None:
-    """The three games side by side in slanted full-height panels; the last one may run on to the right edge."""
+    """Our games side by side in slanted full-height panels; the last one may run on to the right edge."""
     h = base.height
-    for n, (art, cx, cy, zoom) in enumerate(TRIO):
+    for n, (art, cx, cy, zoom) in enumerate(PANELS):
         xt = x0 + slant + n * (pw + gap)
-        xb, wide = xt - slant, pw + (last_extra if n == len(TRIO) - 1 else 0)
+        xb, wide = xt - slant, pw + (last_extra if n == len(PANELS) - 1 else 0)
         left, right = int(xb), int(xt + wide) + 1
         pic = cover(art, right - left, h, cx, cy, zoom)
         if tone:
@@ -171,41 +172,42 @@ def panels(base: Image.Image, x0: float, pw: float, slant: float, gap: float, la
 
 
 def hero() -> None:
-    """Top of the start channel: the studio on the left, the three games on the right."""
+    """Top of the start channel: the studio on the left, our games on the right."""
     w, h = 1600, 640
     base = field(w, h, (330, 330, 560, MOSS, 0.42))
-    slant, pw, gap, x0 = 130, 285, 14, 660
+    slant, pw, gap, x0 = 120, 228, 12, 610
     panels(base, x0, pw, slant, gap, 160)
     shade = Image.new("RGB", (w, h), bk._hex(BLACK))
-    base = Image.composite(shade, base, ImageChops.multiply(vramp(w, h, h * 0.62, h, 0.0, 0.8), ramp(w, h, 640, 700, 0, 1)))
+    base = Image.composite(shade, base, ImageChops.multiply(vramp(w, h, h * 0.62, h, 0.0, 0.8), ramp(w, h, x0 - 20, x0 + 40, 0, 1)))
     g = Graphic(w, h)
     for off, wid, col, op in ((-26, 8, FERN, 1.0), (-52, 9, MOSS, 0.9), (-80, 5, MOSS, 0.55)):
         g.add([[(x0 + slant + off, 0), (x0 + slant + off + wid, 0), (x0 + off + wid, h), (x0 + off, h)]], col, op)
     # logo block
-    mh = 246
-    bk.add_mark(g, 84, 128, mh, FERN)
-    x = 84 + bk.mark_width(mh) + 48
-    cap = 80
+    mh = 224
+    bk.add_mark(g, 72, 139, mh, FERN)
+    x = 72 + bk.mark_width(mh) + 42
+    cap = 72
     size = em(cap, "ExtraBold")
-    g.add(bk.text("BLACK", "ExtraBold", size, x, 138 + cap, 0.012), BONE)
-    g.add(bk.text("FERN", "ExtraBold", size, x, 138 + 2 * cap + 18, 0.012), FERN)
-    width, s = bk.text_width("BLACK", "ExtraBold", size, 0.012), em(30, "SemiBold")
+    g.add(bk.text("BLACK", "ExtraBold", size, x, 148 + cap, 0.012), BONE)
+    g.add(bk.text("FERN", "ExtraBold", size, x, 148 + 2 * cap + 17, 0.012), FERN)
+    width, s = bk.text_width("BLACK", "ExtraBold", size, 0.012), em(27, "SemiBold")
     track = (width - bk.text_width("STUDIOS", "SemiBold", s)) / (s * 6)
-    g.add(bk.text("STUDIOS", "SemiBold", s, x + 2, 138 + 2 * cap + 18 + 54, track), STONE)
-    g.add([bk.rect(84, 440, 60, 6)], BRASS)
-    g.add(bk.text("GAMES FOR ROBLOX", "SemiBold", em(29, "SemiBold"), 84, 510, 0.16), BONE)
+    g.add(bk.text("STUDIOS", "SemiBold", s, x + 2, 148 + 2 * cap + 17 + 49, track), STONE)
+    g.add([bk.rect(72, 436, 56, 6)], BRASS)
+    g.add(bk.text("GAMES FOR ROBLOX", "SemiBold", em(27, "SemiBold"), 72, 502, 0.16), BONE)
     stamp(base, g)
-    for n, (key, lw) in enumerate((("sakura-pond", 210), ("dive-into-gold", 214), ("retake", 226))):
+    for n, (key, lw) in enumerate((("sakura-pond", 182), ("dive-into-gold", 186), ("hamster-power", 190), ("retake", 196))):
         im = logo(key, lw)
-        cx = x0 + slant * 0.19 + n * (pw + gap) + pw / 2 + (8 if key == "retake" else 0)
+        cx = x0 + slant * 0.19 + n * (pw + gap) + pw / 2 + (6 if key == "retake" else 0)
         paste_logo(base, im, round(cx - lw / 2), round(h - 34 - im.height / 2 - 66))
     save(base, "banners", "start")
 
 
 GAMES = {
-    "sakura-pond": dict(art="sakura-hero", focus=(0.60, 0.38, 1.0), logo=(76, 470), shade=("#6B3B7A", 0.55), chip="OUT NOW", tone="#FF8FB1"),
-    "dive-into-gold": dict(art="gold-pool", focus=(0.5, 0.5, 1.0), logo=(76, 500), shade=("#0B4FA3", 0.55), chip="OUT NOW", tone="#FFC83D"),
-    "retake": dict(art="retake-harbour", focus=(0.5, 0.52, 1.0), logo=(84, 560), shade=("#07090B", 0.86), chip="IN DEVELOPMENT", tone="#D9534F"),
+    "sakura-pond": dict(art="sakura-hero", focus=(0.60, 0.38, 1.0), logo=(76, 470), shade=("#6B3B7A", 0.55), tone="#FF8FB1"),
+    "dive-into-gold": dict(art="gold-pool", focus=(0.5, 0.5, 1.0), logo=(76, 500), shade=("#0B4FA3", 0.55), tone="#FFC83D"),
+    "hamster-power": dict(art="hamster-hero", focus=(0.5, 0.56, 1.0), logo=(76, 430), shade=("#3A1C96", 0.6), tone="#9B5CFF"),
+    "retake": dict(art="retake-harbour", focus=(0.5, 0.52, 1.0), logo=(84, 560), shade=("#07090B", 0.86), tone="#D9534F"),
 }
 
 
@@ -259,6 +261,7 @@ def build_banners() -> None:
         game_card(key)
     update_header("sakura-pond", "UPDATE")
     update_header("dive-into-gold", "UPDATE")
+    update_header("hamster-power", "UPDATE")
     update_header("retake", "DEVLOG")
     header("rules", "RULES", "SHORT AND SIMPLE", "rules", "retake-cloister", 0.72, 0.42)
     header("games", "OUR GAMES", "PLAY THEM ON ROBLOX", "games", "gold-animals", 0.45, 0.52)
@@ -275,22 +278,22 @@ def build_banners() -> None:
 
 # ---------------------------------------------------------------- server art (needs boosts) and the bot profile
 def server_art() -> None:
-    """Server banner (Level 2) and invite background (Level 1): the three games edge to edge."""
+    """Server banner (Level 2) and invite background (Level 1): our games edge to edge."""
     w, h = 1920, 1080
     slant, gap = 200, 16
-    pw = (w + slant - 2 * gap) / 3
+    pw = (w + slant - (len(PANELS) - 1) * gap) / len(PANELS)
     shade = Image.new("RGB", (w, h), bk._hex(BLACK))
 
-    def trio(tone: list[tuple[int, str]] | None = None) -> Image.Image:
+    def games(tone: list[tuple[int, str]] | None = None) -> Image.Image:
         base = Image.new("RGB", (w, h), bk._hex(BLACK))
         panels(base, -slant, pw, slant, gap, slant + 4, tone)
         return base
 
     # the client writes the server name over the top left corner: keep that part dark
-    banner = Image.composite(shade, trio(), vramp(w, h, 0, h * 0.42, 0.82, 0.0))
+    banner = Image.composite(shade, games(), vramp(w, h, 0, h * 0.42, 0.82, 0.0))
     save(banner, "server", "server-banner")
 
-    splash = Image.composite(shade, trio(), vramp(w, h, h * 0.55, h, 0.0, 0.88))
+    splash = Image.composite(shade, games(), vramp(w, h, h * 0.55, h, 0.0, 0.88))
     g = Graphic(w, h)
     bk.add_mark(g, w / 2 - bk.mark_width(96) / 2, h - 152, 96, FERN)
     stamp(splash, g, 2)
@@ -313,7 +316,7 @@ def bot_art() -> None:
     w, h = 1360, 480
     base = field(w, h, (300, 240, 460, MOSS, 0.5))
     slant, x0 = 100, 600
-    pw, gap = 236, 12
+    pw, gap = 176, 10
     panels(base, x0, pw, slant, gap, 160)
     g = Graphic(w, h)
     for off, wid, col, op in ((-22, 7, FERN, 1.0), (-46, 8, MOSS, 0.9), (-70, 5, MOSS, 0.55)):
@@ -326,8 +329,10 @@ def bot_art() -> None:
 UI = ("fern rules news games roles support ticket link play yes no up down bug idea code lock voice people clock bell globe "
       "heart star founder developer moderator creator tester").split()
 LEVELS = {"spore": "spore", "sprout": "sprout", "fiddlehead": "fiddlehead", "frond": "frond", "fern": "fern_level", "ancient": "ancient"}
-PICKS = "petal koi swan lantern coin gem kingduck flamingo capybara gecko".split()
-STICKERS = {"gecko": "gecko", "capybara": "capybara", "king-duck": "kingduck", "ghost": "ghost", "panda": "panda"}
+PICKS = ("petal koi swan lantern coin gem kingduck flamingo capybara gecko "
+         "hamster goldhamster unihamster wheel bolt bulb").split()
+STICKERS = {"gecko": "gecko", "capybara": "capybara", "king-duck": "kingduck", "ghost": "ghost", "panda": "panda",
+            "hamster": "hardhat", "golden-hamster": "goldhamster", "unicorn-hamster": "unihamster"}
 
 
 def app_icon(key: str, size: int = 128) -> Image.Image:
@@ -345,7 +350,7 @@ def app_icon(key: str, size: int = 128) -> Image.Image:
         im = bk.rasterize(g, 8 * big // 100).resize((big, big), Image.LANCZOS).convert("RGB")
     else:
         im = Image.open(os.path.join(ART, f"icon-{key}.jpg")).convert("RGB")
-        box = {"sakura-pond": (150, 60, 500, 410), "dive-into-gold": (110, 20, 420, 330)}[key]
+        box = {"sakura-pond": (150, 60, 500, 410), "dive-into-gold": (110, 20, 420, 330), "hamster-power": (30, 60, 440, 470)}[key]
         im = im.crop(box).resize((big, big), Image.LANCZOS)
     mask = Image.new("L", (big, big), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, big - 1, big - 1), radius=big * 0.23, fill=255)
